@@ -79,6 +79,11 @@ function speakText(text) {
     return Promise.resolve();
   }
 
+  // Skip TTS when the browser has no available voices.
+  if (window.speechSynthesis.getVoices().length === 0) {
+    return Promise.resolve();
+  }
+
   const cleanText = String(text || "")
     .replace(/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]/gu, "")
     .trim();
