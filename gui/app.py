@@ -219,15 +219,17 @@ def listen():
                 })
 
             if heard_wake_word and not remaining_text:
+                # The wake word activates the session; it is not a user command.
+                # Do not send it back as recognized command text to the GUI.
                 return utf8_jsonify({
                     "status": "ok",
                     "message": "I'm listening.",
-                    "heard_text": recognized_text,
                 })
 
             command_text = remaining_text if heard_wake_word else recognized_text
             result = PROCESSOR.handle(command_text)
-            result["heard_text"] = recognized_text
+            # Hide the wake word from the GUI transcript when it preceded a command.
+            result["heard_text"] = command_text
             return utf8_jsonify(result)
 
     except Exception:
